@@ -63,5 +63,8 @@ CI/CD covers Google Drive asset sync (`track`/`retrieve`), a **PR compile gate**
 
 ## Connect
 
-- [GitHub](https://github.com/Slafurry-Studios)
-- [itch.io](https://slafurrystudios.itch.io/)
+<p align="left">
+  <a href="https://github.com/Slafurry-Studios"><img src="https://img.shields.io/badge/GITHUB-ffffff?style=for-the-badge&logo=github&logoColor=000000" /></a>
+  <a href="https://www.linkedin.com/company/slafurry-studios/"><img src="https://img.shields.io/badge/LINKEDIN-000000?style=for-the-badge&logo=linkedin&logoColor=ffffff" /></a>
+  <a href="https://slafurrystudios.itch.io/"><img src="https://img.shields.io/badge/ITCH.IO-ffffff?style=for-the-badge&logo=itch.io&logoColor=000000" /></a>
+</p>
