@@ -2,10 +2,6 @@
 
 Godot 4.x starter for Slafurry Studios — GameSystem base classes, Drive asset sync, and itch.io deploy included.
 
-<p align="center">
-  <img src="docs/banner.png" width="100%" alt="Yeast banner" />
-</p>
-
 <br>
 <p align="left">
   <img src="https://img.shields.io/badge/GODOT-ffffff?style=for-the-badge&logo=godotengine&logoColor=000000" />
