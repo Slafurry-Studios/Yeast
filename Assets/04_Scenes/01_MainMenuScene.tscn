@@ -1,0 +1,167 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Assets/00_Scripts/03_UI/MainMenu.gd" id="1_mainmenu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mainmenu")
+
+[node name="CanvasGroup" type="CanvasGroup" parent="."]
+position = Vector2(960, 540)
+
+[node name="Title" type="Label" parent="CanvasGroup"]
+offset_left = -200.0
+offset_top = -260.0
+offset_right = 200.0
+offset_bottom = -200.0
+text = "YEAST"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CanvasGroup"]
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = -160.0
+text = "a godot 4.x starter"
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="CanvasGroup"]
+offset_left = -120.0
+offset_top = -100.0
+offset_right = 120.0
+offset_bottom = -50.0
+text = "Play"
+
+[node name="About" type="Button" parent="CanvasGroup"]
+offset_left = -120.0
+offset_top = -30.0
+offset_right = 120.0
+offset_bottom = 20.0
+text = "About"
+
+[node name="Settings" type="Button" parent="CanvasGroup"]
+offset_left = -120.0
+offset_top = 40.0
+offset_right = 120.0
+offset_bottom = 90.0
+text = "Settings"
+
+[node name="Exit" type="Button" parent="CanvasGroup"]
+offset_left = -120.0
+offset_top = 110.0
+offset_right = 120.0
+offset_bottom = 160.0
+text = "Exit"
+
+[node name="Note" type="Label" parent="CanvasGroup"]
+offset_left = -200.0
+offset_top = 200.0
+offset_right = 200.0
+offset_bottom = 240.0
+text = "Escape closes the topmost panel."
+horizontal_alignment = 1
+
+[node name="AboutPanel" type="Panel" parent="."]
+visible = false
+offset_left = 660.0
+offset_top = 240.0
+offset_right = 1260.0
+offset_bottom = 840.0
+
+[node name="AboutLabel" type="Label" parent="AboutPanel"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 580.0
+offset_bottom = 580.0
+text = "YEAST
+
+Godot 4.x starter template for Slafurry Studios.
+
+Boot lifecycle, cross-scene systems, reactive menu UI.
+
+github.com/Slafurry-Studios/Yeast"
+autowrap_mode = 2
+
+[node name="AboutClose" type="Button" parent="AboutPanel"]
+offset_left = 500.0
+offset_top = 20.0
+offset_right = 580.0
+offset_bottom = 60.0
+text = "X"
+
+[node name="SettingsPanel" type="Panel" parent="."]
+visible = false
+offset_left = 660.0
+offset_top = 240.0
+offset_right = 1260.0
+offset_bottom = 840.0
+
+[node name="SettingsLabel" type="Label" parent="SettingsPanel"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 580.0
+offset_bottom = 70.0
+text = "SETTINGS"
+
+[node name="MasterLabel" type="Label" parent="SettingsPanel"]
+offset_left = 20.0
+offset_top = 90.0
+offset_right = 200.0
+offset_bottom = 120.0
+text = "Master"
+
+[node name="MasterSlider" type="HSlider" parent="SettingsPanel"]
+offset_left = 20.0
+offset_top = 120.0
+offset_right = 580.0
+offset_bottom = 150.0
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MusicLabel" type="Label" parent="SettingsPanel"]
+offset_left = 20.0
+offset_top = 170.0
+offset_right = 200.0
+offset_bottom = 200.0
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="SettingsPanel"]
+offset_left = 20.0
+offset_top = 200.0
+offset_right = 580.0
+offset_bottom = 230.0
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SfxLabel" type="Label" parent="SettingsPanel"]
+offset_left = 20.0
+offset_top = 250.0
+offset_right = 200.0
+offset_bottom = 280.0
+text = "SFX"
+
+[node name="SfxSlider" type="HSlider" parent="SettingsPanel"]
+offset_left = 20.0
+offset_top = 280.0
+offset_right = 580.0
+offset_bottom = 310.0
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SettingsClose" type="Button" parent="SettingsPanel"]
+offset_left = 500.0
+offset_top = 20.0
+offset_right = 580.0
+offset_bottom = 60.0
+text = "X"

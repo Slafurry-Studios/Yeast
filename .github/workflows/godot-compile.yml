@@ -1,0 +1,51 @@
+name: Godot Compile
+
+# PR-only gate: fail the PR if the project does not import / compile in headless mode.
+on:
+  pull_request:
+    paths:
+      - "Assets/**"
+      - "project.godot"
+      - ".github/workflows/godot-compile.yml"
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  compile:
+    name: Headless import
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+
+      - name: Import project (compile check)
+        shell: bash
+        run: |
+          set -e
+          LOG="${GITHUB_WORKSPACE}/godot-compile.log"
+          godot --headless --import --quit --path "${GITHUB_WORKSPACE}" > "$LOG" 2>&1 || true
+
+          echo "----- tail of log -----"
+          tail -40 "$LOG"
+
+          if grep -niE "error|script error|parse error" "$LOG"; then
+            echo ""
+            echo "========================================"
+            echo "COMPILE / IMPORT ERRORS FOUND"
+            echo "========================================"
+            grep -niE "error|script error|parse error" "$LOG" | tail -100
+            exit 1
+          fi
+
+          echo "Godot compile check passed."

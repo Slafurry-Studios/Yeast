@@ -1,0 +1,131 @@
+name: Build and Deploy to itch.io (Godot)
+
+# Manual deploy: builds Godot project (Windows + WebGL) and pushes to itch.io via butler.
+on:
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: "Platforms to build"
+        type: choice
+        options: [All, Windows, WebGL]
+        default: All
+      release_type:
+        description: "Release type"
+        type: choice
+        options: [release, beta, alpha]
+        default: release
+      release_tag:
+        description: "Version (e.g. 1.2.3). Leave empty for unversioned build."
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+# All config lives here — never hardcode values in run steps.
+env:
+  GODOT_VERSION: ${{ vars.GODOT_VERSION || '4.7.2' }}
+  GAME_DISPLAY_NAME: ${{ vars.GAME_DISPLAY_NAME || 'Yeast' }}
+  ITCH_GAME: ${{ vars.ITCH_GAME }}
+  ITCH_USERNAME: ${{ vars.ITCH_USERNAME }}
+  GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+  GEMINI_PERSONA: ${{ vars.GEMINI_PERSONA }}
+  GEMINI_LANGUAGE: ${{ vars.GEMINI_LANGUAGE }}
+  BOT_GIT_USERNAME: ${{ vars.BOT_GIT_USERNAME || 'Kozeki Ui' }}
+  BOT_GIT_EMAIL: ${{ vars.BOT_GIT_EMAIL || '45u35+kozeki-ui[bot]@users.noreply.github.com' }}
+
+  DISCORD_WEBHOOK_URL_DEPLOY: ${{ secrets.DISCORD_WEBHOOK_URL_DEPLOY }}
+  BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  prepare:
+    name: Prepare build matrix
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Determine build matrix
+        id: matrix
+        shell: bash
+        run: |
+          case "${{ inputs.platforms }}" in
+            Windows) MATRIX='[{"name":"Windows","os":"windows-latest","preset":"Windows Desktop"}]' ;;
+            WebGL)   MATRIX='[{"name":"WebGL","os":"ubuntu-latest","preset":"Web"}]' ;;
+            *)       MATRIX='[{"name":"Windows","os":"windows-latest","preset":"Windows Desktop"},{"name":"WebGL","os":"ubuntu-latest","preset":"Web"}]' ;;
+          esac
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build ${{ matrix.name }}
+    needs: prepare
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+
+      - name: Export project
+        shell: bash
+        run: |
+          set -e
+          mkdir -p "build/${{ matrix.name }}"
+          godot --headless --export-release "${{ matrix.preset }}" "build/${{ matrix.name }}/${{ env.GAME_DISPLAY_NAME }}" --path "${GITHUB_WORKSPACE}"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Build-${{ matrix.name }}
+          path: build/${{ matrix.name }}/
+
+  deploy:
+    name: Deploy to itch.io
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Windows build
+        if: contains(inputs.platforms, 'Windows') || inputs.platforms == 'All'
+        uses: actions/download-artifact@v4
+        with:
+          name: Build-Windows
+          path: build/Windows
+        continue-on-error: true
+
+      - name: Download WebGL build
+        if: contains(inputs.platforms, 'WebGL') || inputs.platforms == 'All'
+        uses: actions/download-artifact@v4
+        with:
+          name: Build-WebGL
+          path: build/WebGL
+        continue-on-error: true
+
+      - name: Install Butler
+        run: |
+          curl -sL https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default -o butler.zip
+          unzip -q butler.zip -d butler
+          chmod +x butler/butler
+          echo "${PWD}/butler" >> "$GITHUB_PATH"
+
+      - name: Push to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        shell: bash
+        run: |
+          set -e
+          butler login 2>/dev/null || true
+          if [ -d build/Windows ]; then
+            butler push build/Windows "${{ env.ITCH_USERNAME }}/${{ env.ITCH_GAME}}:windows" --userversion "${{ inputs.release_tag || 'dev' }}"
+          fi
+          if [ -d build/WebGL ]; then
+            butler push build/WebGL "${{ env.ITCH_USERNAME }}/${{ env.ITCH_GAME}}:html5" --userversion "${{ inputs.release_tag || 'dev' }}"
+          fi

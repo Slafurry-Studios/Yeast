@@ -1,0 +1,34 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Yeast"
+config/description="Godot 4.x starter template for Slafurry Studios — boot lifecycle, cross-scene systems, Drive asset sync, itch.io deploy."
+run/main_scene="res://Assets/04_Scenes/00_Boot.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://Assets/02_Art/icon.png"
+
+[autoload]
+
+LoadingSystem="*res://Assets/00_Scripts/00_Core/LoadingSystem.gd"
+SaveSystem="*res://Assets/00_Scripts/02_Systems/SaveSystem.gd"
+AudioManager="*res://Assets/00_Scripts/02_Systems/AudioManager.gd"
+PauseManager="*res://Assets/00_Scripts/02_Systems/PauseManager.gd"
+InputManager="*res://Assets/00_Scripts/02_Systems/InputManager.gd"
+Localization="*res://Assets/00_Scripts/02_Systems/Localization.gd"
+SceneSystem="*res://Assets/00_Scripts/02_Systems/SceneSystem.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
