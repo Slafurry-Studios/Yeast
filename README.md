@@ -1,13 +1,17 @@
 # Yeast
 
-Godot 4.x starter template for Slafurry Studios — the Godot counterpart of [Sourdough-Starter](https://github.com/Slafurry-Studios/Sourdough-Starter).
+Godot 4.x starter for Slafurry Studios — GameSystem base classes, Drive asset sync, and itch.io deploy included.
 
-Boot lifecycle, cross-scene systems, reactive menu UI, and itch.io deploy included.
+<p align="center">
+  <img src="docs/banner.png" width="100%" alt="Yeast banner" />
+</p>
 
-## Tech stack
-
-![Godot](https://img.shields.io/badge/Godot-4.7-478cbf?style=flat-square&logo=godotengine&logoColor=ffffff)
-![GDScript](https://img.shields.io/badge/GDScript-000000?style=flat-square&logo=godotengine&logoColor=ffffff)
+<br>
+<p align="left">
+  <img src="https://img.shields.io/badge/GODOT-ffffff?style=for-the-badge&logo=godotengine&logoColor=000000" />
+  <img src="https://img.shields.io/badge/STATUS • IN DEVELOPMENT-000000?style=for-the-badge&logo=git&logoColor=ffffff" />
+  <img src="https://img.shields.io/badge/MADE BY SLAFURRY STUDIOS-ffffff?style=for-the-badge&logo=gamepad&logoColor=000000" />
+</p>
 
 ## Getting started
 
