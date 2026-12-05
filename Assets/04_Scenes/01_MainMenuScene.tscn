@@ -10,6 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mainmenu")
+gameplay_scene_path = "res://Assets/04_Scenes/02_GameplayScene.tscn"
 
 [node name="CanvasGroup" type="CanvasGroup" parent="."]
 position = Vector2(960, 540)
